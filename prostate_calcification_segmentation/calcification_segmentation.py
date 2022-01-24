@@ -3,7 +3,7 @@ from dicom_rt_context_extractor.storage_objects.rt_plan_storage_classes import L
 from dicom_rt_context_extractor.utils.search_instance_and_convert_coord_in_pixel import \
     convert_real_coord_to_pixel_coord
 
-from masking_optimization import optimize_kills_on_y_x_and_z
+from prostate_calcification_segmentation.masking_optimization import optimize_kills_on_y_x_and_z
 
 
 def segmenting_calcification(plan: LDRBrachyPlan, r: float, study_folder: str, hu_threshold=348,
