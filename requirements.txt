@@ -1,0 +1,2 @@
+dicom_rt_context_extractor==0.0.1
+numpy==1.22.1
