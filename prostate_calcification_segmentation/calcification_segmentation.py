@@ -5,8 +5,8 @@ from dicom_rt_context_extractor.utils.search_instance_and_convert_coord_in_pixel
 from skimage.morphology import binary_erosion, binary_dilation
 
 
-def segmenting_calcification(plan: LDRBrachyPlan, r: float, study_folder: str, hu_threshold=348,
-                             h: float = 5.0) -> np.ndarray:
+def segmenting_calcification(plan: LDRBrachyPlan, r: float, study_folder: str, hu_threshold=280,
+                             h: float = 5.0, erosion_rounds=2) -> np.ndarray:
     """
     First version of the calcification segmentation algorithm. It is incomplete and will
     most likely be modified in the futere.
@@ -16,8 +16,9 @@ def segmenting_calcification(plan: LDRBrachyPlan, r: float, study_folder: str, h
     h = height and r = radius at each source position.
 
     Afterwards, calcifications are segmented by a threshold of 348 HU, this value was selected using
-    the Ca (20%) density of 1.4480g/cm3 converted using the CT calibration curves for the test cases.
+    the Ca (10%) density of 1.25g/cm3 converted using the CT calibration curves for the test cases.
 
+    :param erosion_rounds:
     :param hu_threshold:
     :param plan:
     :param h:
@@ -47,13 +48,16 @@ def segmenting_calcification(plan: LDRBrachyPlan, r: float, study_folder: str, h
         h_grid = np.sqrt(((index_grid[0] - pos_in_pixels[i][2]) * z_y_x_spacing[0]) ** 2)
         combined_mask = combined_mask * ~((d < r) * (h_grid < h))
 
-    erosion_with_dilatation = np.zeros(combined_mask.shape)
     with_masked_sources = combined_mask * initial_calcification_mask
 
     def erosion_and_dilatatin(matrix):
-        erosioning = binary_erosion(matrix)
-        dilation = binary_dilation(erosioning)
-        return dilation
+        erosioning = matrix
+        for i in range(0, erosion_rounds):
+            erosioning = binary_erosion(erosioning)
+        dilatation = erosioning
+        for i in range(0, erosion_rounds):
+            dilatation = binary_dilation(dilatation)
+        return dilatation
 
     erosion_with_dilatation = np.asarray(list(map(erosion_and_dilatatin, with_masked_sources)))
 
