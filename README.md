@@ -47,7 +47,7 @@ For more information about ProstateCalcificationSegmentation please contact:
 - Samuel Ouellet <samuel.ouellet.10@ulaval.ca>
 - Luc Beaulieu <luc.beaulieu@phy.ulaval.ca>
 
-## Citing MCDose2Dicom
+## Citing ProstateCalcificationSegmentation
 
 Citations of ProstateCalcificationSegmentation use the following reference:
 
