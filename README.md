@@ -51,7 +51,7 @@ For more information about ProstateCalcificationSegmentation please contact:
 
 Citations of ProstateCalcificationSegmentation use the following reference:
 
-Citation to come...
+Ouellet, S. et al. A Monte Carlo dose recalculation pipeline for durable datasets: an I-125 LDR prostate brachytherapy use case.   Physics in Medicine & Biology 68, 235001 (2023).
 
 ## Reporting Bugs
 
