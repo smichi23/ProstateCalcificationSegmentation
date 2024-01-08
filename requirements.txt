@@ -1,2 +1,4 @@
-dicom_rt_context_extractor @ git+https://gitlab.chudequebec.ca/sam23/dicom_rt_context_extractor.git
-scikit-image==0.19.1
+dicom_rt_context_extractor @ git+https://gitlab.chudequebec.ca/sam23/dicom_rt_context_extractor.git@python_3_12_support
+numpy==1.26.3
+setuptools==69.0.3
+scikit-image==0.22.0
