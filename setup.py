@@ -15,5 +15,5 @@ setup(
     license_files=('LICENSE.txt',),
     packages=find_packages(),
     python_requires=">=3.12",
-    install_requires=['dicom_rt_context_extractor @ git+https://gitlab.chudequebec.ca/sam23/dicom_rt_context_extractor.git', 'scikit-image==0.19.1']
+    install_requires=['git+https://gitlab.chudequebec.ca/sam23/dicom_rt_context_extractor.git@python_3_12_support', 'scikit-image==0.22.0']
 )
